@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Overdue Books</h2>
+<table class="table table-danger">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Book</th>
+            <th>Issue Date</th>
+            <th>Expected Return</th>
+            <th>Days Overdue</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t.user.username }}</td>
+            <td>{{ t.book.title }}</td>
+            <td>{{ t.issue_date }}</td>
+            <td>{{ t.return_date }}</td>
+            <td>Overdue</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No overdue books found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

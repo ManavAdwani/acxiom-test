@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>My Transaction History</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Book Title</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Return Date</th>
+            <th>Fine</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for transaction in transactions %}
+        <tr>
+            <td>{{ transaction.book.title }}</td>
+            <td>{{ transaction.issue_date }}</td>
+            <td>{{ transaction.return_date }}</td>
+            <td>
+                {% if transaction.actual_return_date %}
+                {{ transaction.actual_return_date }}
+                {% else %}
+                -
+                {% endif %}
+            </td>
+            <td>
+                {% if transaction.fine_amount > 0 %}
+                ${{ transaction.fine_amount }}
+                {% else %}
+                -
+                {% endif %}
+            </td>
+            <td>
+                {% if transaction.actual_return_date %}
+                <span class="badge bg-success">Returned</span>
+                {% else %}
+                {% if transaction.return_date < today %} <span class="badge bg-danger">Overdue</span>
+                    {% else %}
+                    <span class="badge bg-warning text-dark">Issued</span>
+                    {% endif %}
+                    {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">No transactions found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

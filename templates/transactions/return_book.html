@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Return Book</h2>
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="isbn" class="form-label">Book ISBN</label>
+        <input type="text" class="form-control" id="isbn" name="isbn" required>
+    </div>
+    <button type="submit" class="btn btn-warning">Return Book</button>
+</form>
+
+{% if success %}
+<div class="alert alert-success mt-3">
+    Book returned successfully!
+    {% if transaction.fine_amount > 0 %}
+    <br><strong>Fine Amount: ${{ transaction.fine_amount }}</strong>
+    {% endif %}
+</div>
+{% endif %}
+
+{% if error %}
+<div class="alert alert-danger mt-3">{{ error }}</div>
+{% endif %}
+{% endblock %}

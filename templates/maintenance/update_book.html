@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Update Book</h2>
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="isbn" class="form-label">ISBN (to search)</label>
+        <input type="text" class="form-control" id="isbn" name="isbn" required>
+    </div>
+    <div class="mb-3">
+        <label for="title" class="form-label">New Title</label>
+        <input type="text" class="form-control" id="title" name="title" required>
+    </div>
+    <div class="mb-3">
+        <label for="author" class="form-label">New Author</label>
+        <input type="text" class="form-control" id="author" name="author" required>
+    </div>
+    <div class="mb-3">
+        <label for="category" class="form-label">New Category</label>
+        <select class="form-select" id="category" name="category">
+            <option value="Fiction">Fiction</option>
+            <option value="Non-Fiction">Non-Fiction</option>
+            <option value="Science">Science</option>
+            <option value="History">History</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-warning">Update Book</button>
+</form>
+{% endblock %}

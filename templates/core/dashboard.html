@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Dashboard</h1>
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-{{ message.tags }}">
+    {{ message }}
+</div>
+{% endfor %}
+{% endif %}
+<p>Welcome to the Library Management System.</p>
+<div class="row">
+    {% if user.is_staff or user.is_superuser %}
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Maintenance</h5>
+                <p class="card-text">Manage memberships and books.</p>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'add_membership' %}" class="btn btn-primary">Add Membership</a>
+                    <a href="{% url 'update_membership' %}" class="btn btn-secondary">Update Membership</a>
+                    <a href="{% url 'membership_list' %}" class="btn btn-info">Membership List</a>
+                    <a href="{% url 'add_book' %}" class="btn btn-success">Add Book</a>
+                    <a href="{% url 'update_book' %}" class="btn btn-warning">Update Book</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Reports</h5>
+                <p class="card-text">View system reports.</p>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'book_list' %}" class="btn btn-info">List of Books</a>
+                    <a href="{% url 'overdue_books' %}" class="btn btn-danger">Overdue Books</a>
+                    <a href="{% url 'user_history' %}" class="btn btn-primary">My History</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Transactions</h5>
+                <p class="card-text">Manage book transactions.</p>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'issue_book' %}" class="btn btn-primary">Issue Book</a>
+                    <a href="{% url 'return_book' %}" class="btn btn-warning">Return Book</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
